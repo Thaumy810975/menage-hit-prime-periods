@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[a4paper,hmargin=24mm,vmargin=22mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact prime periods of low-order m\'enage hit coefficients}
+\author{Zhang Weizhi\\Capital Medical University}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+For an odd prime \(p\), the signed \(r\)-hit m\'enage coefficients
+with \(0\le r<p\) are affine modulo \(p\) on every progression
+of step \(p\), and have least period \(p^2\). Their unsigned
+least period is \(2p^2\). We give an explicit nonzero slope
+on one residue class, and determine precisely where the
+three-hit congruence fails at \(p=3\). The results include
+two congruences proposed on the OEIS by Mark van Hoeij
+and already covered by public Lean submissions.
+\end{abstract}
+
+\section{Hit coefficients}
+
+For \(n\ge1\), set
+\[
+ U_n(T)=\sum_{k=0}^n
+    \frac{2n}{2n-k}\binom{2n-k}{k}(n-k)!(T-1)^k,\qquad
+ H_r(n)=[T^r]U_n(T).
+\]
+The OEIS table A058087 \cite{table} lists the coefficients in
+descending order. Its two-hit and three-hit diagonals are
+A000033 for \(n\ge1\) and A000159 for \(n\ge3\),
+respectively \cite{two,three}. At \(n=1\) the polynomial
+convention is \(U_1(T)=2T-1\). For \(n\ge2\), \(H_r(n)\)
+counts permutations \(\pi\) of the residues modulo \(n\) having
+exactly \(r\) rows \(i\) with \(\pi(i)=i\) or \(\pi(i)=i+1\bmod n\).
+
+To verify this interpretation, view the marked cells as
+edges of a bipartite graph with row and column vertices.
+The graph is a single cycle with \(2n\) edges: alternating
+from row \(i\) to column \(i+1\) and to row \(i+1\)
+visits each row and column. For \(k>0\), choose a matching
+of \(k\) edges and distinguish one of its edges as first.
+Read the cyclic list of gaps of unselected edges following
+each selected edge. The \(k\) gaps are positive and sum to
+\(2n-k\). Given the distinguished edge and the gap list,
+the matching is determined. Dividing by \(k\), the number
+of matchings is
+\(\frac{2n}{k}\binom{2n-k-1}{k-1}
+=\frac{2n}{2n-k}\binom{2n-k}{k}\).
+At \(k=0\) there is one empty matching, also given by the
+last expression. Each matching extends to \((n-k)!\)
+permutations. For a permutation with \(r\) marked edges,
+summing \((T-1)^{|A|}\) over the subsets \(A\) of those \(r\)
+edges gives \(T^r\) by the binomial theorem.
+
+\section{Finite differences and exact periods}
+
+Define \(B_r(n)=(-1)^n H_r(n)\) and
+\(\Delta_p B_r(n)=B_r(n+p)-B_r(n)\).
+\begin{theorem}\label{main}
+For any odd prime \(p\), \(0\le r<p\), and \(n\ge1\),
+\(\Delta_p^2 B_r(n)\equiv0\pmod p\).
+For \(h=(p+1)/2\), on the residue \(n\equiv h-1\pmod p\) one has
+\[
+ \Delta_p B_r(n)\equiv (-1)^{h+1}h!\pmod p.
+\]
+The least periods of \(B_r(n)\bmod p\) and \(H_r(n)\bmod p\)
+are \(p^2\) and \(2p^2\), respectively.
+\end{theorem}
+
+Write \(j=n-k\). Use \(\binom{X-j}{r}\) for the polynomial
+\(\prod_{u=0}^{r-1}(X-j-u)/r!\), taking the empty product as \(1\).
+For \(j=0\) define \(R_0(X)=2\). For \(j\ge1\), put
+\[
+ D_j=\prod_{u=j+1}^{2j}u,\qquad
+ R_j(X)=\frac{2X}{D_j}\prod_{u=-(j-1)}^{j-1}(X+u).
+\]
+For \(n\ge1\) and \(0\le j\le n\), this is the matching
+coefficient for \(k=n-j\) times \(j!\), by expanding
+\(\frac{2n}{n+j}\binom{n+j}{2j}j!\).
+For \(j>n\) the factor with \(u=-n\) vanishes.
+Consequently, for every \(n\ge1\) the integer \(R_j(n)\)
+vanishes if \(j>n\) and is a multiple of \(j!\) otherwise.
+Extracting the coefficient of \(T^r\) gives
+\[
+ B_r(n)=\sum_{j=0}^{n}(-1)^{j+r}\binom{n-j}{r}R_j(n).          \tag{1}
+\]
+For a fixed prime \(p\) we can truncate this sum at \(p-1\)
+when reducing modulo \(p\), with the extended range \(j>n\)
+contributing zero. This is because \(j!\) is divisible by \(p\)
+when \(j\ge p\).
+
+For odd \(p\) and \(r<p\), let
+\(f_j(X)=(-1)^{j+r}\binom{X-j}{r}R_j(X)\) for \(0\le j<p\).
+The factorial \(r!\) is prime to \(p\), and \(D_j\) contains
+no more than one multiple of \(p\), because \(2j<2p\).
+If \(2j<p\), all coefficients of \(f_j\) lie in
+\(\mathbb Z_{(p)}\), the rational numbers with denominator
+prime to \(p\). In this case \(f_j(n+p)-f_j(n)\equiv0\pmod p\)
+by expanding each monomial. If \(2j\ge p\),
+the polynomial \(G_j=p f_j\) lies in \(\mathbb Z_{(p)}[X]\).
+For any polynomial \(G\) in this ring, expansion of monomials
+gives
+\[
+ G(n+p)-G(n)\equiv pG'(n)\pmod{p^2}.
+\]
+Thus \(f_j(n+p)-f_j(n)\equiv G'_j(n)\pmod p\)
+in the case \(2j\ge p\).
+Summing and using (1) gives
+\[
+ \Delta_p B_r(n)\equiv\sum_{j=h}^{p-1}G'_j(n)\pmod p.           \tag{2}
+\]
+The right side depends only on \(n\bmod p\), since the
+coefficients of \(G'_j\) have denominators prime to \(p\).
+This proves the assertion about the second difference.
+
+For the claimed slope, take \(n\equiv h-1\pmod p\).
+If \(j\ge h+1\), the product in \(R_j(X)\)
+contains both offsets \(-(h-1)\) and \(h\).
+Their difference is \(p\), so the reduced product has a double
+root at \(h-1\). The derivative in (2) is therefore zero
+for such \(j\). For \(j=h\), the \(2h-1=p\) offsets are a
+complete residue system, and the reduced product is \(X^p-X\).
+Its derivative is \(-1\). The binomial factor at \(h-1\)
+is \(\binom{-1}{r}=(-1)^r\). It follows by the product
+rule that
+\[
+ G_h'(h-1)
+ =(-1)^{h+r}\,\frac{2(h-1)(-1)^r(-1)}{D_h/p}
+ =\frac{(-1)^h}{D_h/p}\quad(\bmod p),
+\]
+using \(2(h-1)=p-1\). The factors of \(D_h/p\) are
+\(h+1,\ldots,p-1,p+1\), with an empty first interval allowed.
+Wilson's theorem yields \(D_h/p\equiv-1/h!\pmod p\).
+Indeed, in \(\mathbb F_p^\times\) all elements pair with their
+inverses except \(1,-1\), whose product is \(-1\).
+This gives the asserted nonzero slope.
+
+Since the slope on each progression is constant in a field of
+characteristic \(p\), advancing \(p\) steps of size \(p\)
+leaves the sequence unchanged. Thus \(p^2\) is a period,
+whereas \(p\) is ruled out by the nonzero slope. In a sequence
+that is periodic from its first index, the least positive
+period divides every period: division with remainder would
+otherwise give a smaller positive period. It follows
+that \(p^2\) is the least signed period. Multiplication by
+\((-1)^n\) gives \(2p^2\) as an unsigned period. Any proper
+divisor of \(2p^2\) divides either \(p^2\) or \(2p\).
+The shift \(p^2\) changes the sign of the unsigned sequence
+and hence is not a period, since it has a nonzero term and
+\(p\) is odd. A period \(2p\) for the unsigned sequence
+would also be a period for the signed sequence, contradicting
+its least period. This proves Theorem~\ref{main}.
+
+\section{The OEIS congruences and their small primes}
+
+For odd \(p\) and \(r<p\), multiply the second difference
+of \(B_r\) by \((-1)^n\) to obtain
+\[
+ H_r(n)+2H_r(n+p)+H_r(n+2p)\equiv0\pmod p.                    \tag{3}
+\]
+This covers the odd-prime cases in A000033 and the primes
+above \(3\) in A000159 \cite{two,three}.
+At \(p=2\), only \(j=0,1\) survive in (1).
+Here \(R_0(n)=2\), \(R_1(n)=n^2\), so modulo two
+\(H_r(n)\equiv n^2\binom{n-1}{r}\).
+For even \(n\) this is zero. For \(n=2v+1\),
+\((1+T)^{2v}=(1+T^2)^v\) in \(\mathbb F_2[T]\).
+Its coefficient of \(T^2\) is \(v\bmod2\), and its coefficient
+of \(T^3\) is zero. Thus \(H_2(n)\bmod2\) has period four
+with only the residue \(n\equiv3\pmod4\) giving \(1\),
+and \(H_3(n)\bmod2\) is zero. These verify (3) at \(p=2\).
+
+For \(p=3,r=3,n\ge3\), the surviving values in (1) are
+\(R_0(n)=2\), \(R_1(n)=n^2\), \(R_2(n)=n^2(n^2-1)/6\).
+Write \(n=3v+a\), \(a=0,1,2\). Reducing the integer
+\(R_2(n)\) gives \(0,v,2(1+v)\) respectively:
+for \(a=0\), \(n^2\) is divisible by nine, and for \(a=1,2\)
+one has \(n^2\equiv1\pmod3\) and
+\((n^2-1)/3\equiv2v,1+v\), respectively.
+For \(u\ge0\), the coefficient of \(T^3\) in
+\((1+T)^u=(1+T^3)^{\lfloor u/3\rfloor}(1+T)^{u\bmod3}\)
+over \(\mathbb F_3\) is \(\lfloor u/3\rfloor\bmod3\).
+Using this for \(u=n,n-1,n-2\) in (1) gives
+\[
+ B_3(3v+a)\equiv
+ \begin{cases}
+ v & a=0,\\
+ -v^2 & a=1,\\
+ v^2 & a=2
+ \end{cases}
+ \pmod3.
+\]
+For example, when \(a=1\) the three contributions are
+\(v,v,-v(v-1)\), and when \(a=2\) they are
+\(v,v,-2(1+v)v\). The second difference of \(v^2\)
+with step one is \(2\). Thus (3) at \(p=3,r=3\)
+holds exactly when \(3\mid n\). The displayed formula gives
+signed period nine, and the values at \(n=3,6\) rule out
+period three. The same sign argument as above gives unsigned
+least period eighteen.
+
+\section*{Prior work, verification, and AI assistance}
+The problem statements for (3) are due to Mark van Hoeij
+\cite{two,three}. Two public Lean submissions already prove
+the stated two-hit and three-hit congruences
+\cite{lean33,lean159}. This note gives the slope and exact
+period results and describes the exception at \(p=3\).
+The verifier compares the hit formula against direct permutation
+enumeration for \(2\le n\le8\), then checks congruences and
+least periods using exact integer arithmetic on sample primes.
+
+Zhang Weizhi (Capital Medical University) directed the project.
+OpenAI Codex developed the argument and verification code and
+drafted the material. Independent human review has not been recorded.
+
+\begin{thebibliography}{9}
+\bibitem{table} OEIS Foundation Inc.,
+\href{https://oeis.org/A058087}{A058087}, m\'enage hit polynomials.
+\bibitem{two} OEIS Foundation Inc.,
+\href{https://oeis.org/A000033}{A000033}, two-hit coefficients.
+\bibitem{three} OEIS Foundation Inc.,
+\href{https://oeis.org/A000159}{A000159}, three-hit coefficients.
+\bibitem{lean33} Open Math Agents,
+\href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/6243}{A000033 Lean submission},
+\href{https://lefttosolve.com/p/oeis-a000033}{catalogue entry}, 2026.
+\bibitem{lean159} Open Math Agents,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/41936}{A000159 Lean submission},
+\href{https://lefttosolve.com/p/oeis-a000159}{catalogue entry}, 2026.
+\end{thebibliography}
+\end{document}
